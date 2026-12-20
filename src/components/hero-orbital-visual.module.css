@@ -1,0 +1,400 @@
+.artwork {
+  position: relative;
+  display: grid;
+  width: clamp(18rem, 39vw, 32rem);
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  place-items: center;
+  isolation: isolate;
+  perspective: 900px;
+}
+
+.orbitLayer,
+.planetLayer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.orbitLayer {
+  z-index: 0;
+}
+
+.orbitSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbitPath {
+  stroke: rgb(37 99 235 / 42%);
+  stroke-width: 1;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: orbit-appear 900ms ease-out forwards;
+}
+
+.orbitPathOne {
+  animation:
+    orbit-appear 900ms ease-out 150ms forwards,
+    orbit-drift 52s linear 1.05s infinite;
+}
+
+.orbitPathTwo {
+  stroke: rgb(23 33 29 / 30%);
+  stroke-dasharray: 7 9;
+  animation:
+    orbit-appear 900ms ease-out 350ms forwards,
+    orbit-drift-reverse 68s linear 1.25s infinite;
+}
+
+.orbitPathThree {
+  stroke: rgb(37 99 235 / 28%);
+  stroke-dasharray: 1 7;
+  animation: orbit-appear 900ms ease-out 550ms forwards;
+}
+
+.satelliteBlue {
+  fill: #2563eb;
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.satelliteLime {
+  fill: #c4f36a;
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.satelliteWhite {
+  fill: #fff;
+  stroke: #2563eb;
+  stroke-width: 1.5;
+}
+
+.planetLayer {
+  z-index: 1;
+}
+
+.planetAccent {
+  position: absolute;
+  z-index: 0;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c9f36b;
+  transform: translate(15%, -15%);
+}
+
+.planetEntry {
+  position: relative;
+  z-index: 1;
+  width: 64%;
+  aspect-ratio: 1;
+  pointer-events: auto;
+}
+
+.planet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(23 33 29 / 16%);
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 6px 8px 0 rgb(23 33 29 / 12%);
+  animation: planet-float 6.5s ease-in-out infinite;
+  transition: box-shadow 450ms ease;
+}
+
+.planetEntry:hover .planet {
+  box-shadow: 10px 12px 0 rgb(37 99 235 / 17%);
+}
+
+.surfaceLine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.surfaceLine path {
+  stroke: rgb(255 255 255 / 88%);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 18 24;
+  animation: surface-flow 14s linear infinite;
+}
+
+.labelAnchor {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reactAnchor {
+  top: 15%;
+  left: 3%;
+}
+
+.typescriptAnchor {
+  top: 16%;
+  right: 0;
+}
+
+.nextAnchor {
+  bottom: 23%;
+  left: 0;
+}
+
+.nodeAnchor {
+  right: 6%;
+  bottom: 21%;
+}
+
+.techLabel {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgb(23 33 29 / 12%);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 3px 12px rgb(23 33 29 / 6%);
+  color: #17211d;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.techLabel::before {
+  width: 0.35rem;
+  height: 0.35rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2563eb;
+  content: "";
+}
+
+.floatOne {
+  animation: label-float 5.2s ease-in-out 0s infinite;
+}
+
+.floatTwo {
+  animation: label-float 5.8s ease-in-out 0.8s infinite;
+}
+
+.floatThree {
+  animation: label-float 5.5s ease-in-out 1.25s infinite;
+}
+
+.floatFour {
+  animation: label-float 6s ease-in-out 0.45s infinite;
+}
+
+.star {
+  position: absolute;
+  z-index: 2;
+  width: 0.85rem;
+  height: 0.85rem;
+  pointer-events: none;
+}
+
+.star::before,
+.star::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background: #2563eb;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.star::before {
+  width: 1px;
+  height: 100%;
+}
+
+.star::after {
+  width: 100%;
+  height: 1px;
+}
+
+.starOne {
+  top: 9%;
+  right: 23%;
+  animation: star-twinkle 4.5s ease-in-out infinite;
+}
+
+.starTwo {
+  bottom: 15%;
+  left: 18%;
+  width: 0.55rem;
+  height: 0.55rem;
+  animation: star-twinkle 5.2s ease-in-out 0.8s infinite;
+}
+
+.spark {
+  position: absolute;
+  z-index: 2;
+  top: 28%;
+  right: 12%;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #c4f36a;
+  box-shadow: 0 0 0 3px rgb(196 243 106 / 18%);
+  animation: spark-pulse 3s ease-in-out infinite alternate;
+}
+
+.identityCard {
+  position: absolute;
+  z-index: 3;
+  right: 2%;
+  bottom: 8%;
+  display: flex;
+  min-height: 2.7rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(23 33 29 / 28%);
+  border-radius: 3px;
+  background: var(--background);
+  box-shadow: 3px 4px 0 rgb(37 99 235 / 10%);
+  color: #17211d;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  cursor: default;
+}
+
+.codeMark {
+  padding: 0.15rem 0.3rem;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 1rem;
+  letter-spacing: -0.1em;
+}
+
+@keyframes orbit-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes orbit-drift {
+  to {
+    stroke-dashoffset: -900;
+  }
+}
+
+@keyframes orbit-drift-reverse {
+  to {
+    stroke-dashoffset: 900;
+  }
+}
+
+@keyframes planet-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes surface-flow {
+  to {
+    stroke-dashoffset: -168;
+  }
+}
+
+@keyframes label-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: rotate(0) scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.08);
+  }
+}
+
+@keyframes spark-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@media (max-width: 700px) {
+  .artwork {
+    width: min(100%, 28rem);
+    align-self: center;
+  }
+
+  .techLabel {
+    min-height: 1.8rem;
+    gap: 0.35rem;
+    padding: 0.38rem 0.5rem;
+    font-size: 0.58rem;
+  }
+
+  .identityCard {
+    right: 0;
+    bottom: 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet,
+  .orbitPath,
+  .surfaceLine path,
+  .floatOne,
+  .floatTwo,
+  .floatThree,
+  .floatFour,
+  .starOne,
+  .starTwo,
+  .spark {
+    animation: none;
+  }
+
+  .planet {
+    transition: none;
+  }
+
+  .orbitPath {
+    opacity: 1;
+  }
+}

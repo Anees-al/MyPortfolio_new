@@ -1,0 +1,177 @@
+.highlight {
+  color: #2563EB;
+}
+
+.roleAccent {
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 1.5rem 0 1.25rem;
+  font-size: clamp(2.5rem, 7.5vw, 6.8rem);
+  letter-spacing: -0.085em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 430px;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--foreground);
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
+  line-height: 1.75;
+}
+
+.projectLinkIcon {
+  color: var(--accent);
+}
+
+.contactLinkIcon {
+  color: #2563eb;
+}
+
+.profileMeta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.metaItem {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.metaLabel {
+  margin: 0;
+  color: #2563eb;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.metaValue {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.metaDivider {
+  width: 1px;
+  height: 2.25rem;
+  background: linear-gradient(transparent, #2563eb, transparent);
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%;
+  content: "";
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.hero::before {
+  top: 50%;
+  left: 55%;
+  width: clamp(20rem, 42vw, 36rem);
+  background: radial-gradient(
+    ellipse at 42% 44%,
+    rgb(37 99 235 / 20%),
+    rgb(96 165 250 / 12%) 46%,
+    rgb(191 219 254 / 8%) 63%,
+    transparent 73%
+  );
+  animation: amoeba-drift 18s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  top: 52%;
+  left: 58%;
+  width: clamp(16rem, 32vw, 27rem);
+  background: radial-gradient(
+    ellipse at 55% 48%,
+    rgb(37 99 235 / 13%),
+    rgb(147 197 253 / 8%) 48%,
+    transparent 72%
+  );
+  animation: amoeba-drift-reverse 24s ease-in-out infinite alternate;
+}
+
+@keyframes amoeba-drift {
+  0% {
+    border-radius: 58% 42% 63% 37% / 45% 58% 42% 55%;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(0.94);
+  }
+
+  50% {
+    border-radius: 39% 61% 42% 58% / 57% 38% 62% 43%;
+    transform: translate(-45%, -53%) rotate(7deg) scale(1.04);
+  }
+
+  100% {
+    border-radius: 66% 34% 51% 49% / 39% 60% 40% 61%;
+    transform: translate(-54%, -47%) rotate(15deg) scale(0.98);
+  }
+}
+
+@keyframes amoeba-drift-reverse {
+  0% {
+    border-radius: 48% 52% 38% 62% / 55% 43% 57% 45%;
+    transform: translate(-46%, -48%) rotate(12deg) scale(1.02);
+  }
+
+  100% {
+    border-radius: 63% 37% 59% 41% / 42% 61% 39% 58%;
+    transform: translate(-55%, -52%) rotate(-16deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: clamp(2.35rem, 11vw, 4.25rem);
+    letter-spacing: -0.075em;
+    line-height: 1.04;
+  }
+
+  .profileMeta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .metaDivider {
+    width: 2.25rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2563eb, transparent);
+  }
+
+}

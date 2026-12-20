@@ -1,0 +1,83 @@
+.footer {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: 2rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  background: var(--foreground);
+  color: #fff;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.wordmark {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.brandMark {
+  color: var(--accent);
+}
+
+.copyright {
+  margin: 0;
+  color: rgb(255 255 255 / 64%);
+  font-size: 0.75rem;
+}
+
+.contactLink {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.contactLink:hover {
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.arrow {
+  color: var(--foreground);
+  transition: transform 160ms ease;
+}
+
+.contactLink:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 520px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .identity {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}

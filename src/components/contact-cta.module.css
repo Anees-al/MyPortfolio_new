@@ -65,6 +65,23 @@
     transform 160ms ease;
 }
 
+.link:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.link:disabled:hover {
+  background: var(--foreground);
+  color: #fff;
+  transform: none;
+}
+
+.link:disabled .linkIcon {
+  color: var(--accent);
+  transform: none;
+}
+
 .link:hover {
   transform: translateY(-2px);
   background: #fff;

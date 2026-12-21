@@ -14,14 +14,14 @@ export default function ContactCta() {
             explore how I can help.
           </p>
         </div>
-        <Link className={styles.link} href="/contact">
+        <button className={styles.link} type="button" disabled>
           Let&apos;s talk
           <ArrowUpRight
             className={styles.linkIcon}
             size={18}
             aria-hidden="true"
           />
-        </Link>
+        </button>
       </div>
     </section>
   );

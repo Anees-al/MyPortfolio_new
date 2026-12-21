@@ -102,6 +102,16 @@ button:focus-visible {
   transform: translateY(-2px);
 }
 
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.button:disabled:hover {
+  transform: none;
+}
+
 .button-primary {
   border-color: #2563eb;
   background: #2563eb;

@@ -41,14 +41,14 @@ export default function HomeHero() {
               aria-hidden="true"
             />
           </Link>
-          <Link className="button button-secondary" href="/contact">
+          <button className="button button-secondary" type="button" disabled>
             <Mail
               className={styles.contactLinkIcon}
               size={16}
               aria-hidden="true"
             />
             Let&apos;s connect
-          </Link>
+          </button>
         </div>
 
         <div

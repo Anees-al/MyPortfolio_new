@@ -11,14 +11,17 @@ export default function SiteFooter() {
         </span>
         <p className={styles.copyright}>© 2026 Anees. All rights reserved.</p>
       </div>
-      <Link className={styles.contactLink} href="/contact">
+      <span
+        className={`${styles.contactLink} ${styles.disabledContactLink}`}
+        aria-disabled="true"
+      >
         Say hello
         <ArrowUpRight
           className={styles.arrow}
           size={16}
           aria-hidden="true"
         />
-      </Link>
+      </span>
     </footer>
   );
 }

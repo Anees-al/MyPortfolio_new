@@ -28,27 +28,31 @@ export default function SiteHeader() {
         </span>
       </Link>
       <nav className={styles.navigation} aria-label="Main navigation">
-        {visibleNavigation.map((item) => (
-          <Link
-            className={
-              item.href === "/contact"
-                ? `${styles.navLink} ${styles.contactLink}`
-                : styles.navLink
-            }
-            href={item.href}
-            key={item.href}
-          >
-            {item.label}
-            {item.href === "/contact" && (
+        {visibleNavigation.map((item) =>
+          item.href === "/contact" ? (
+            <span
+              className={`${styles.navLink} ${styles.contactLink} ${styles.disabledContactLink}`}
+              key={item.href}
+              aria-disabled="true"
+            >
+              {item.label}
               <ArrowUpRight
                 className={styles.contactArrow}
                 size={15}
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
-            )}
-          </Link>
-        ))}
+            </span>
+          ) : (
+            <Link
+              className={styles.navLink}
+              href={item.href}
+              key={item.href}
+            >
+              {item.label}
+            </Link>
+          ),
+        )}
       </nav>
     </header>
   );
